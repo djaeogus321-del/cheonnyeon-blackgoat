@@ -12,6 +12,20 @@
 </head>
 <body>
 <div class="bar">390 × 844 미리보기 프레임 (임시 파일)</div>
-<div class="stage"><iframe id="f" src="./?v=3"></iframe></div>
+<div class="stage"><iframe id="f"></iframe></div>
+<script>
+  var v = Date.now();
+  Promise.all([
+    fetch('./?v=' + v, { cache: 'no-store' }).then(function (r) { return r.text(); }),
+    fetch('styles.css?v=' + v, { cache: 'no-store' }).then(function (r) { return r.text(); })
+  ]).then(function (res) {
+    var html = res[0], css = res[1].replace(/assets\/fonts\/hahmlet-sub\.woff2/g, 'assets/fonts/hahmlet-sub.woff2?v=' + v);
+    html = html
+      .replace('<link rel="stylesheet" href="styles.css">', '<style>' + css + '</style>')
+      .replace('src="app.js"', 'src="app.js?v=' + v + '"')
+      .replace(/assets\/fonts\/hahmlet-sub\.woff2/g, 'assets/fonts/hahmlet-sub.woff2?v=' + v);
+    document.getElementById('f').srcdoc = html;
+  });
+</script>
 </body>
 </html>

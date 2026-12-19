@@ -225,7 +225,7 @@
       var option = optEl ? optEl.value : '';
       var qty = getQty();
       var lines = [
-        '[브랜드명 주문서]',
+        '[천년흑염소 주문서]',
         '· 용도: ' + purpose,
         '· 옵션: ' + option + ' × ' + qty + '개'
       ];

@@ -187,7 +187,7 @@
     function updatePurpose() {
       var v = getPurpose();
       if (v === '선물용') {
-        purposeNote.innerHTML = '선물용으로 주문하시면 <b>선물 포장 · 감사 카드</b> 요청을 아래에서 함께 접수할 수 있습니다.';
+        purposeNote.innerHTML = '선물용으로 주문하시면 아래 <b>받는 분 정보</b>에서 <b>선물 포장</b>을 함께 요청하실 수 있습니다.';
       } else {
         purposeNote.innerHTML = '본인용은 매일 한 포씩 챙겨 드시기 좋습니다. <b>선물용</b>으로 바꾸시려면 위에서 선택해 주세요.';
       }
@@ -230,14 +230,12 @@
         '· 옵션: ' + option + ' × ' + qty + '개'
       ];
       if (purpose === '선물용') {
-        lines.push('· 선물 포장·감사 카드: ' + (giftPack.checked ? '요청' : '해당 없음'));
+        lines.push('· 선물 포장: ' + (giftPack && giftPack.checked ? '요청' : '해당 없음'));
         if (rcvName && rcvName.value.trim()) lines.push('· 받는 분 이름: ' + rcvName.value.trim());
         if (rcvPhone && rcvPhone.value.trim()) lines.push('· 받는 분 연락처: ' + rcvPhone.value.trim());
         if (rcvAddress && rcvAddress.value.trim()) lines.push('· 받는 분 주소: ' + line(rcvAddress.value));
         if (noPrice) lines.push('· 가격 없는 명세서: ' + (noPrice.checked ? '요청' : '해당 없음'));
         if (cardMsg && cardMsg.value.trim()) lines.push('· 카드 문구: ' + line(cardMsg.value));
-      } else if (giftPack.checked) {
-        lines.push('· 선물 포장·감사 카드: 요청');
       }
       lines.push('· 이름: ' + nameEl.value.trim());
       lines.push('· 연락처: ' + phoneEl.value.trim());
@@ -395,7 +393,6 @@
     var sticky = $('.zoom-sticky', stage);
     var photo = $('#zoomPhoto');
     var copy = $('.zoom-copy', stage);
-    var cap = photo ? $('.zoom-cap', photo) : null;
     if (!sticky || !photo) return;
     addTick(function () {
       var r = stage.getBoundingClientRect();
@@ -412,7 +409,6 @@
       photo.style.height = h.toFixed(1) + 'px';
       photo.style.borderRadius = (14 * (1 - p)).toFixed(1) + 'px';
       if (copy) copy.style.opacity = clamp(1 - 2.2 * p, 0, 1).toFixed(3);
-      if (cap) cap.style.opacity = clamp((p - 0.7) / 0.3, 0, 1).toFixed(3);
     });
   }
 
@@ -427,7 +423,49 @@
     var lineFill = $('#pinLineFill');
     if (!sticky || !track || !numTrack || !texts.length) return;
     var head = $('.site-head');
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+    var items = texts.concat($$('.pin-track figure', stage));
+    var io = null;
+
+    /* 모바일(768px 이하): 고정을 끄고 사진+번호+제목+설명을 세로로 나열, 각 항목은 아래에서 살짝 올라오며 1회 등장 */
+    function setupMobile() {
+      stage.classList.add('is-block');
+      if (io) { io.disconnect(); io = null; }
+      items.forEach(function (el) { el.classList.remove('in'); });
+      if ('IntersectionObserver' in window) {
+        io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (en.isIntersecting) {
+              en.target.classList.add('in');
+              io.unobserve(en.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      } else {
+        items.forEach(function (el) { el.classList.add('in'); });
+      }
+    }
+    function teardownMobile() {
+      stage.classList.remove('is-block');
+      if (io) { io.disconnect(); io = null; }
+      items.forEach(function (el) {
+        el.classList.remove('in');
+        if (el.classList.contains('pin-text')) { el.style.opacity = ''; el.style.transform = ''; }
+      });
+    }
+    function applyMode() {
+      if (mq && mq.matches) setupMobile(); else teardownMobile();
+      onScroll();
+    }
+    if (mq) {
+      if (mq.addEventListener) mq.addEventListener('change', applyMode);
+      else if (mq.addListener) mq.addListener(applyMode);
+    }
+    applyMode();
+
     addTick(function () {
+      if (stage.classList.contains('is-block')) return; /* 모바일: 고정 스크롤 없음 */
       var r = stage.getBoundingClientRect();
       var headH = head ? head.offsetHeight : 0;
       var dist = r.height - sticky.offsetHeight;
@@ -440,11 +478,14 @@
       if (lineFill) lineFill.style.transform = 'scaleY(' + p.toFixed(4) + ')';
       numTrack.style.transform = 'translateY(' + (-pos * 52).toFixed(2) + 'px)';
       track.style.transform = 'translateY(' + (-pos * 25).toFixed(3) + '%)';
+      /* 나가는 단계가 완전히 사라진 뒤(0.5~1 구간) 들어오는 단계가 나타나게 해 글자 겹침을 없앤다 */
       texts.forEach(function (el, i) {
-        var d = pos - i;
-        var o = clamp(1 - Math.abs(d), 0, 1);
+        var inT = clamp((pos - (i - 0.5)) / 0.5, 0, 1);
+        var outT = clamp(1 - (pos - i) / 0.5, 0, 1);
+        var o = Math.min(inT, outT);
+        var y = 16 * (1 - easeOutCubic(inT)) - 16 * (1 - easeOutCubic(outT));
         el.style.opacity = o.toFixed(3);
-        el.style.transform = 'translateY(' + (-clamp(d, -1, 1) * 16).toFixed(2) + 'px)';
+        el.style.transform = 'translateY(' + y.toFixed(2) + 'px)';
       });
     });
   }
@@ -772,6 +813,24 @@
     });
   }
 
+  /* ---------- 전화·문자로 주문하기 접이식 패널 (#052 Accordion 0.35s) ---------- */
+  function initOrderFold() {
+    var btn = $('#orderFoldBtn');
+    var panel = $('#orderFold');
+    if (!btn || !panel) return;
+    function set(open) {
+      btn.style.setProperty('--dur', '.35s');
+      panel.style.setProperty('--dur', '.35s');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.classList.toggle('open', open);
+    }
+    btn.addEventListener('click', function () {
+      set(btn.getAttribute('aria-expanded') !== 'true');
+    });
+    var form = $('#orderForm');
+    if (form) form.addEventListener('submit', function () { set(true); });
+  }
+
   /* ---------- 맨 위로 (#151) ---------- */
   function initBackToTop() {
     var btn = $('#toTop');
@@ -820,6 +879,7 @@
     initCarousel();
     initCountdown();
     initAccordion();
+    initOrderFold();
     initBackToTop();
 
     if (motion) {

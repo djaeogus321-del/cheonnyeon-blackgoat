@@ -842,6 +842,7 @@ h2{
 
   .hero{min-height:min(92svh,760px)}
   .hero-in{padding:52px 16px 4px}
+  .scroll-cue{padding-bottom:calc(152px + env(safe-area-inset-bottom))}
   .hero-cta{gap:10px}
   .hero-cta .btn{flex:1 1 100%;max-width:none}
   .btn-xl{font-size:19px;min-height:62px;padding-left:16px;padding-right:16px}

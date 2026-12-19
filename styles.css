@@ -824,9 +824,9 @@ h2{
   .gift-grid{grid-template-columns:repeat(2,1fr)}
   .product-cards{grid-template-columns:1fr}
   .pin-inner{grid-template-columns:1fr}
-  .motion .pin-inner{grid-template-columns:1fr;grid-template-rows:minmax(0,42%) 1fr;gap:12px;align-content:center}
-  .motion .pin-media{order:1;height:auto;min-height:0}
-  .motion .pin-copy{order:2}
+  .motion .pin-inner{grid-template-columns:1fr;grid-template-rows:minmax(0,40%) minmax(0,1fr);gap:12px;align-content:stretch;align-items:stretch;padding:12px 16px}
+  .motion .pin-media{order:1;height:100%;min-height:0}
+  .motion .pin-copy{order:2;min-height:0}
   .promise-top{grid-template-columns:1fr auto}
 }
 @media (max-width:760px){
@@ -842,7 +842,8 @@ h2{
 
   .hero{min-height:min(92svh,760px)}
   .hero-in{padding:52px 16px 4px}
-  .scroll-cue{padding-bottom:calc(152px + env(safe-area-inset-bottom))}
+  .scroll-cue{position:absolute;left:50%;top:calc(100svh - 216px - env(safe-area-inset-bottom));margin:0;padding:0;transform:translateX(-50%)}
+  .scroll-cue.is-hidden{transform:translate(-50%,10px)}
   .hero-cta{gap:10px}
   .hero-cta .btn{flex:1 1 100%;max-width:none}
   .btn-xl{font-size:19px;min-height:62px;padding-left:16px;padding-right:16px}

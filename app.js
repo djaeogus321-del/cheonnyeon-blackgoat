@@ -357,6 +357,7 @@
     var tl = $('#timeline');
     if (!tl) return;
     var fill = $('.tl-fill', tl);
+    var track = fill ? fill.parentNode : null;
     var items = $$('.tl-item', tl).map(function (item) {
       return {
         item: item,
@@ -366,8 +367,9 @@
       };
     });
     addTick(function () {
-      if (!fill) return;
-      var r = fill.getBoundingClientRect();
+      if (!fill || !track) return;
+      /* fill은 scaleY로 변형되므로 변형되지 않는 트랙(.tl-track)을 기준으로 측정 */
+      var r = track.getBoundingClientRect();
       if (!r.height) return;
       var tipY = window.innerHeight * 0.72;
       var p = clamp((tipY - r.top) / r.height, 0, 1);
@@ -536,12 +538,14 @@
       var vh = window.innerHeight;
       var t = clamp((vh - r.top) / vh, 0, 1);
       var m = easeInOutQuad(clamp((t - 0.05) / 0.90, 0, 1));
+      /* 글자색은 배경이 중간 톤을 지나는 구간에서 빠르게 전환해 대비를 지킨다 */
+      var ft = easeInOutQuad(clamp((m - 0.46) / 0.22, 0, 1));
       sec.style.setProperty('--cert-bg', rgba(mix(c0, c1, m)));
-      sec.style.setProperty('--cert-fg', rgba(mix(f0, f1, m)));
-      sec.style.setProperty('--cert-sub', rgba(mix(s0, s1, m)));
-      sec.style.setProperty('--cert-kicker', rgba(mix(k0, k1, m)));
-      sec.style.setProperty('--cert-pend-bg', rgba(mix([255, 255, 255], [250, 247, 242], m), 0.85 - 0.76 * m));
-      sec.style.setProperty('--cert-pend-line', rgba(mix([28, 25, 23], [250, 247, 242], m), 0.28 + 0.14 * m));
+      sec.style.setProperty('--cert-fg', rgba(mix(f0, f1, ft)));
+      sec.style.setProperty('--cert-sub', rgba(mix(s0, s1, ft)));
+      sec.style.setProperty('--cert-kicker', rgba(mix(k0, k1, ft)));
+      sec.style.setProperty('--cert-pend-bg', rgba(mix([255, 255, 255], [250, 247, 242], ft), 0.85 - 0.76 * ft));
+      sec.style.setProperty('--cert-pend-line', rgba(mix([28, 25, 23], [250, 247, 242], ft), 0.28 + 0.14 * ft));
     });
   }
 

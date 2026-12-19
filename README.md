@@ -16,10 +16,11 @@
 | 2 | 신뢰 배지 4 | #002 Stagger, 4번 배지 #022 Light sweep |
 | 3 | 01 흑염소 고르는 기준 | #080 Highlighter, 인용문(blockquote) 제거 |
 | 4 | 흑염소 이야기 | #145 Timeline on scroll |
-| 5 | 02 농장 이야기 | 방목장 사진 #152 Zoom on scroll → 농장 포인트 4개 #076 Pinning → 농장 영상 |
+| 5 | 02 농장 이야기 | 방목장 사진 #152 Zoom on scroll → 농장 포인트 4개 #076 Pinning → 농장 영상(대표 쇼츠 + 유튜브 영상 6개 클릭 재생 그리드 + 채널/쇼츠 링크 + 우수모범농가 소식) → 영상에서 가져온 농장 사진 6장(라이트박스) → 동물복지 심사 안내 |
 | 6 | 03 다른 이유 | 숫자 카드 #007 Count-up 4개(47%·14kg·100%·2m, 2×2), PILLAR 03(원물·추출), 흑염소 함량 47% 카드 |
-| 7 | 만드는 과정 | 4단계 #147 Stacking cards |
+| 7 | 만드는 과정 | 4단계 #147 Stacking cards + 농장주 유튜브 채널 소개 인용(암컷 흑염소·기름기 제거·저온 추출 72시간 등) |
 | 8 | 인증서 | #148 배경색 전환(아이보리→#1F3A29), 라이트박스, 구매하기 반복. 빈칸 카드 3장은 `hidden`(HTML 유지) |
+| 8.5 | 동물복지 인증 심사 진행 중 (#welfare) | 현재 심사 중 사실 표시, 선례가 없어 기준을 새로 잡는 과정·전국 기준이 되어 간다는 스토리, '심사 진행 중' 도장 |
 | 9 | 후기 | 실제 후기 확보 전까지 섹션 전체 `hidden` (HTML·#058 Carousel 유지, 헤더·푸터 후기 링크도 `hidden`) |
 | 10 | 05 14일 만족 보장 | 조건 박스, #001 Pop-in 도장 |
 | 11 | 효도 선물 | 아이콘 4개, #164 Countdown([마감 일시] 확정 시 동작) |
@@ -36,7 +37,7 @@
 | `index.html` | 전체 페이지 |
 | `styles.css` | 색·타이포·레이아웃 + 모션 (한지 아이보리 `#FAF7F2`/`#F3EDE2`, 먹빛 `#15120F`, 놋쇠 골드 `#B4873C`/`#EBC97E`, 딥 그린 `#274A32`/`#1B3524`) |
 | `app.js` | 헤더/메뉴, 라이트박스, 유튜브 임베드, 주문서(선물용 필드 포함), 모션 16종 |
-| `assets/img/` | 농장·인증서 사진 + `og.jpg` |
+| `assets/img/` | 농장·인증서 사진 + `og.jpg` + 유튜브 `yt-*.jpg` (아래 표) |
 | `assets/fonts/hahmlet-sub.woff2` | 제목용 Hahmlet 서브셋 (페이지 글자만) |
 
 모션은 `html.motion` 클래스가 있을 때만 켜집니다 (`prefers-reduced-motion: reduce`면 붙지 않음, JS 오류 시에도 해제).
@@ -61,7 +62,7 @@
 8. 후기 4장 `[실제 후기 내용]`·`[구매 구성]`·`[날짜]`·`[사진]` (실제 후기만) — `#reviews`의 `hidden`을 빼면 보임
 9. 인증서 빈칸 카드 3장: `[증빙 문구 그대로]`, 무항생제 인증서 `[인증서 확인 후]`, 도축장·제조공장 HACCP `[인증서 확인 후]` — 각 `article.cert-pending`의 `hidden`을 빼면 보임
 10. 만드는 과정 02 도축 `[HACCP 도축장명]`
-11. 영상 캡션 `[정확한 채널명]`, 동물복지 카드 문구 `[제공 여부 확인]`
+11. 동물복지 카드 문구 `[제공 여부 확인]` (영상 캡션 `[정확한 채널명]`은 유튜브 채널 `경동농장 흑염소댁`으로 반영 완료)
 12. 가격 확정 후 주문서 위 노란 안내 블록(`#optNotice`)은 통째로 삭제
 13. 푸터: 통신판매업 신고번호·이메일·호스팅 제공자·이용약관 URL·공정위 사업자정보 확인 링크 (상호 "천년 흑염소"·대표자 엄채빈·사업자등록번호 531-14-03041·사업장 주소는 사업자등록증 기준으로 반영 완료)
 
@@ -79,6 +80,13 @@
 | `cert-cleanfarm.jpg` | 깨끗한 축산농장 지정서 원본 (지정번호 006-26-7-8934) |
 | `video-poster.jpg` | 유튜브 쇼츠 `vwyiPTERrwY` 썸네일 |
 | `og.jpg` | 공유용 이미지 (수정 지시서 문구로 재제작) |
+
+## 유튜브 채널 자료 (2026-12-19 조사 · 경동농장 흑염소댁 @1st_blackgoat)
+
+- 채널: `https://www.youtube.com/@1st_blackgoat` — 농장주 직접 운영, 구독자 약 2.64천명, 영상 361개(롱폼 50 + 쇼츠 311)
+- 영상 카드 썸네일 `yt-grass.jpg`(MY84P0s6YL0), `yt-feed.jpg`(dQLNpdqOr0M), `yt-barn.jpg`(yZtF5nwPz7k), `yt-maternity-thumb.jpg`(KBEy0WSdsXk), `yt-hay.jpg`(EmB8TQx-wKQ), `yt-yard.jpg`(VjHsDhGekNM)
+- 영상 화면 사진 `yt-photo-graze.jpg`(JYzZGcjEWIs), `yt-photo-feeding.jpg`(yZtF5nwPz7k), `yt-photo-kid.jpg`·`yt-photo-darkgoat.jpg`(YGcN0gcj2ok / 2UXdLpG0C1g), `yt-photo-maternity.jpg`(KBEy0WSdsXk), `yt-photo-feedmix.jpg`(dQLNpdqOr0M)
+- 쓰지 않은 자료: 조회수·효능 해시태그가 붙은 쇼츠 제목(`#흑염소효능` 등), '상위 1%/0.1%', '전국 2곳 선정' 등 미증빙 최상급 표현, '무항생제 인증 완료'(인증서 미확보), 채널 소개의 가격(180포 70만원)·연락처(010-6748-0333)는 확인 요청용으로만 보관
 
 ## 수정 방법
 

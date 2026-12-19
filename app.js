@@ -110,7 +110,7 @@
     });
   }
 
-  /* ---------- 유튜브 쇼츠: 탭했을 때만 임베드 재생 ---------- */
+  /* ---------- 유튜브 영상: 탭했을 때만 임베드 재생 ---------- */
   function initVideo() {
     var videoFrame = $('#videoFrame');
     var videoPlay = $('#videoPlay');
@@ -126,6 +126,23 @@
         videoFrame.appendChild(iframe);
       });
     }
+    /* 농장 유튜브 영상 갤러리: 썸네일을 누르면 그 자리에서 16:9 임베드로 교체 */
+    $$('.video-thumb[data-video]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-video');
+        if (!/^[A-Za-z0-9_-]{11}$/.test(id || '')) return;
+        var box = document.createElement('div');
+        box.className = 'video-embed';
+        var iframe = document.createElement('iframe');
+        iframe.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+        iframe.title = btn.getAttribute('data-title') || '농장 영상';
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.setAttribute('loading', 'eager');
+        box.appendChild(iframe);
+        btn.parentNode.replaceChild(box, btn);
+      });
+    });
   }
 
   /* ---------- 주문서 (어르신 간편 주문) ---------- */

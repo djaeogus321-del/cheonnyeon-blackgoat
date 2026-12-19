@@ -225,7 +225,7 @@
       var option = optEl ? optEl.value : '';
       var qty = getQty();
       var lines = [
-        '[천년흑염소 주문서]',
+        '[천년고집 흑염소 주문서]',
         '· 용도: ' + purpose,
         '· 옵션: ' + option + ' × ' + qty + '개'
       ];
@@ -377,7 +377,7 @@
         var cy = dr.top + dr.height / 2;
         var g = clamp((tipY - cy) / 22, 0, 1);
         var e = easeOutCubic(g);
-        o.dot.style.borderColor = mixHex('#BFB7A8', '#C59B4E', e);
+        o.dot.style.borderColor = mixHex('#B5AB9B', '#C59B4E', e);
         o.dotIn.style.transform = 'scale(' + e.toFixed(3) + ')';
         o.dotIn.style.opacity = e.toFixed(3);
         o.body.style.opacity = e.toFixed(3);
@@ -567,26 +567,15 @@
   }
 
   /* ---------- 04 인증서 섹션 배경색 전환 (#148) ---------- */
+  /* 배경을 스크롤에 따라 보간하면 글자색이 배경의 중간 톤을 지나는 동안 대비가 무너지므로,
+     섹션 상단이 화면 중간을 지날 때 is-dark 클래스로 전환하고 색은 CSS 트랜지션으로 짧게 바꾼다. */
   function initCertBg() {
     var sec = $('#cert');
     if (!sec) return;
-    var c0 = hex('#FAF7F2'), c1 = hex('#1F3A29');
-    var f0 = hex('#1C1917'), f1 = hex('#FAF7F2');
-    var s0 = hex('#6A6157'), s1 = hex('#D8CFBE');
-    var k0 = hex('#7E5A1F'), k1 = hex('#C59B4E');
     addTick(function () {
       var r = sec.getBoundingClientRect();
       var vh = window.innerHeight;
-      var t = clamp((vh - r.top) / vh, 0, 1);
-      var m = easeInOutQuad(clamp((t - 0.05) / 0.90, 0, 1));
-      /* 글자색은 배경이 중간 톤을 지나는 구간에서 빠르게 전환해 대비를 지킨다 */
-      var ft = easeInOutQuad(clamp((m - 0.46) / 0.22, 0, 1));
-      sec.style.setProperty('--cert-bg', rgba(mix(c0, c1, m)));
-      sec.style.setProperty('--cert-fg', rgba(mix(f0, f1, ft)));
-      sec.style.setProperty('--cert-sub', rgba(mix(s0, s1, ft)));
-      sec.style.setProperty('--cert-kicker', rgba(mix(k0, k1, ft)));
-      sec.style.setProperty('--cert-pend-bg', rgba(mix([255, 255, 255], [250, 247, 242], ft), 0.85 - 0.76 * ft));
-      sec.style.setProperty('--cert-pend-line', rgba(mix([28, 25, 23], [250, 247, 242], ft), 0.28 + 0.14 * ft));
+      sec.classList.toggle('is-dark', r.top < vh * 0.5);
     });
   }
 
@@ -768,7 +757,7 @@
       chars.push(s);
     }
     var N = chars.length;
-    var c0 = [208, 200, 186], c1 = [28, 25, 23];
+    var c0 = [190, 182, 168], c1 = [21, 18, 15];
     addTick(function () {
       var r = el.getBoundingClientRect();
       var vh = window.innerHeight;

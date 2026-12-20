@@ -186,6 +186,8 @@ button{font-family:inherit}
   background:linear-gradient(90deg,rgba(235,201,126,0),#EBC97E 18%,#EBC97E 82%,rgba(235,201,126,0))}
 .h1-below{display:block;overflow:hidden;padding:18px 18px 22px;margin:-12px -18px -22px;font-size:0;line-height:0}
 .h1-below-in{position:relative;display:inline-block;vertical-align:top;isolation:isolate;font-size:clamp(36px,7.4vw,84px);font-weight:900;letter-spacing:.005em;line-height:1.18;color:#F3D28C;text-shadow:0 4px 30px rgba(0,0,0,.6)}
+/* 최종 확정 카피: 금빛 문장이 두 줄로 들어가도록 크기 조정 */
+.hero-h1--copy .h1-below-in{font-size:clamp(32px,5.4vw,66px);line-height:1.24;letter-spacing:-.005em}
 
 /* 천년고집 흑염소 진액 — 금빛 쉬머 + 스파클 + 글로우 */
 .h1-gold{display:inline-block;color:#F7D98F;text-shadow:0 2px 2px rgba(0,0,0,.6),0 4px 30px rgba(0,0,0,.6)}
@@ -229,7 +231,7 @@ button{font-family:inherit}
   58%{opacity:.3;transform:scale(.45) rotate(30deg)}
   78%{opacity:0;transform:scale(.15) rotate(38deg)}
 }
-.hero-desc{margin-top:18px;max-width:780px;font-size:clamp(17px,1.9vw,20px);line-height:1.8;color:#F6F1E6;text-shadow:0 1px 12px rgba(0,0,0,.55)}
+.hero-desc{margin-top:18px;max-width:780px;font-size:clamp(17px,1.9vw,20px);line-height:1.8;color:#F6F1E6;text-shadow:0 1px 12px rgba(0,0,0,.55);text-wrap:pretty}
 .hero-desc strong{color:#fff;font-weight:800}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero-cta .btn{flex:1 1 260px;max-width:360px}
@@ -314,6 +316,20 @@ h2{
 .why-photo img{width:100%;aspect-ratio:4/3.4;object-fit:cover;object-position:center 30%}
 .why-photo figcaption{font-size:15.5px;color:var(--muted);margin-top:12px;line-height:1.6;padding-left:4px}
 .why-photo figcaption strong{color:var(--ink);font-weight:750}
+
+/* ---------- 브랜드 약속 · 한 사람, 한 마리 ---------- */
+.s-brand-promise{background:var(--paper-2);border-bottom:1px solid var(--line)}
+.s-brand-promise .sec-head.center{max-width:900px;margin-left:auto;margin-right:auto;margin-bottom:clamp(24px,3.4vw,40px)}
+.bp-lead{font-size:clamp(18px,1.7vw,20px);line-height:1.85;color:var(--ink-2);margin-top:16px;word-break:keep-all}
+.bp-lead strong{color:var(--ink);font-weight:750}
+.bp-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;text-align:left}
+.bp-list li{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 22px 24px;box-shadow:0 8px 24px rgba(28,25,23,.05)}
+.bp-ico{display:inline-flex;width:44px;height:44px;border-radius:12px;background:var(--green-soft);color:var(--green);align-items:center;justify-content:center;border:1px solid rgba(39,74,50,.18)}
+.bp-ico .ic{width:24px;height:24px}
+.bp-no{display:block;margin-top:14px;font-family:var(--serif);font-weight:800;font-size:15px;letter-spacing:.1em;color:var(--gold-deep)}
+.bp-list strong{display:block;font-family:var(--serif);font-weight:800;font-size:clamp(20px,2.1vw,24px);line-height:1.4;letter-spacing:-.01em;color:var(--ink);margin-top:2px}
+.bp-list p{font-size:17px;line-height:1.78;color:var(--ink-2);margin-top:8px;word-break:keep-all}
+@media (max-width:980px){.bp-list{grid-template-columns:1fr}}
 
 /* ---------- Story timeline (#145 Timeline on scroll) ---------- */
 .s-story{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -974,7 +990,10 @@ h2{
   .wrap{padding:0 16px}
 
   .hero{min-height:min(92svh,760px)}
-  .hero-in{padding:52px 16px 4px}
+  .hero-in{padding:52px 16px calc(92px + env(safe-area-inset-bottom))}
+  .hero-desc{font-size:16.5px;line-height:1.72;margin-top:14px}
+  .hero-desc .br-d{display:none}
+  .hero-cta{margin-top:20px}
   .scroll-cue{position:absolute;left:50%;top:calc(100svh - 216px - env(safe-area-inset-bottom));margin:0;padding:0;transform:translateX(-50%)}
   .scroll-cue.is-hidden{transform:translate(-50%,10px)}
   .hero-cta{gap:10px}
@@ -983,6 +1002,7 @@ h2{
   .h1-line{font-size:clamp(26px,7.6vw,40px)}
   .h1-below{padding:18px 10px 18px;margin:-12px -10px -18px}
   .h1-below-in{font-size:clamp(30px,10vw,60px)}
+  .hero-h1--copy .h1-below-in{font-size:clamp(22px,7vw,36px);line-height:1.26}
 
   .video-grid{grid-template-columns:1fr;gap:14px}
   .video-info h3{font-size:19.5px}
